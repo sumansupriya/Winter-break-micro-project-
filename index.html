@@ -1,0 +1,614 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>StackLab | DSA Visualizer</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background: #0b1120;
+    color: #e5e7eb;
+    min-height: 100vh;
+    padding: 25px;
+}
+
+.container {
+    max-width: 1150px;
+    margin: auto;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.logo {
+    font-size: 28px;
+    font-weight: 800;
+    color: #38bdf8;
+}
+
+.subtitle {
+    color: #94a3b8;
+    margin-top: 5px;
+    font-size: 13px;
+}
+
+.badge {
+    background: #172554;
+    color: #7dd3fc;
+    padding: 9px 15px;
+    border-radius: 20px;
+    font-size: 12px;
+}
+
+.dashboard {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: 20px;
+}
+
+.panel {
+    background: #111c30;
+    border: 1px solid #24344d;
+    border-radius: 15px;
+    padding: 22px;
+}
+
+.panel h2 {
+    font-size: 17px;
+    margin-bottom: 18px;
+}
+
+.visual-panel {
+    min-height: 490px;
+}
+
+.stack-area {
+    height: 330px;
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    position: relative;
+    padding-bottom: 10px;
+}
+
+.stack {
+    width: 190px;
+    min-height: 0;
+    display: flex;
+    flex-direction: column-reverse;
+    align-items: center;
+    gap: 6px;
+    padding: 8px;
+    border-left: 4px solid #64748b;
+    border-right: 4px solid #64748b;
+    border-bottom: 4px solid #64748b;
+    border-radius: 0 0 8px 8px;
+}
+
+.stack-item {
+    width: 100%;
+    height: 36px;
+    background: linear-gradient(120deg, #2563eb, #06b6d4);
+    color: white;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    font-size: 16px;
+    animation: appear .25s ease;
+    position: relative;
+}
+
+.stack-item.top {
+    background: linear-gradient(120deg, #f59e0b, #ef4444);
+    box-shadow: 0 0 15px #f59e0b44;
+}
+
+.top-label {
+    position: absolute;
+    right: calc(100% + 15px);
+    color: #fbbf24;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.empty {
+    color: #64748b;
+    text-align: center;
+    margin: auto;
+    font-size: 14px;
+}
+
+.controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 18px;
+}
+
+input {
+    background: #0b1120;
+    border: 1px solid #334155;
+    color: white;
+    border-radius: 8px;
+    padding: 12px;
+    width: 100%;
+    outline: none;
+    margin-bottom: 10px;
+}
+
+input:focus {
+    border-color: #38bdf8;
+}
+
+button {
+    border: none;
+    border-radius: 8px;
+    padding: 11px 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: .2s;
+}
+
+button:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.15);
+}
+
+.push { background: #0284c7; color: white; }
+.pop { background: #dc2626; color: white; }
+.peek { background: #7c3aed; color: white; }
+.display { background: #0d9488; color: white; }
+.clear { background: #475569; color: white; }
+.random { background: #ca8a04; color: white; }
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.stat {
+    background: #0b1120;
+    padding: 15px;
+    border-radius: 10px;
+}
+
+.stat small {
+    color: #94a3b8;
+}
+
+.stat h3 {
+    font-size: 24px;
+    color: #38bdf8;
+    margin-top: 6px;
+}
+
+.status {
+    margin-top: 15px;
+    padding: 12px;
+    background: #0b1120;
+    border-radius: 8px;
+    color: #7dd3fc;
+    font-size: 13px;
+    min-height: 42px;
+}
+
+.history {
+    max-height: 190px;
+    overflow-y: auto;
+}
+
+.history-item {
+    padding: 10px;
+    border-bottom: 1px solid #24344d;
+    font-size: 13px;
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.history-item span:last-child {
+    color: #94a3b8;
+}
+
+.info {
+    margin-top: 20px;
+}
+
+.info p {
+    color: #94a3b8;
+    line-height: 1.7;
+    font-size: 13px;
+}
+
+.complexity {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    margin-top: 12px;
+}
+
+.complexity div {
+    background: #0b1120;
+    padding: 12px;
+    border-radius: 8px;
+}
+
+.complexity strong {
+    color: #38bdf8;
+    display: block;
+    margin-top: 5px;
+}
+
+@media(max-width: 750px) {
+    body { padding: 15px; }
+    .dashboard { grid-template-columns: 1fr; }
+    .visual-panel { min-height: 440px; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<header>
+    <div>
+        <div class="logo">⚡ StackLab</div>
+        <div class="subtitle">Interactive Data Structures & Algorithms Visualizer</div>
+    </div>
+    <div class="badge">DSA MINI PROJECT</div>
+</header>
+
+<div class="dashboard">
+
+<!-- STACK VISUALIZATION -->
+
+<section class="panel visual-panel">
+
+    <h2>Stack Visualization</h2>
+
+    <div style="display:flex;justify-content:space-between;
+    color:#94a3b8;font-size:12px;margin-bottom:12px;">
+        <span>TOP → Last inserted element</span>
+        <span id="capacityLabel">0 / 8</span>
+    </div>
+
+    <div class="stack-area">
+        <div class="empty" id="emptyMessage">
+            Stack is empty. Push an element to begin.
+        </div>
+        <div class="stack" id="stack"></div>
+    </div>
+
+    <div class="status" id="status">
+        Ready! Choose an operation to begin.
+    </div>
+
+    <div style="margin-top:20px;">
+        <input type="number" id="valueInput"
+        placeholder="Enter an integer to push">
+
+        <div class="controls">
+            <button class="push" onclick="push()">＋ Push</button>
+            <button class="pop" onclick="pop()">− Pop</button>
+            <button class="peek" onclick="peek()">◉ Peek</button>
+            <button class="display" onclick="displayStack()">Display</button>
+            <button class="random" onclick="randomStack()">Random</button>
+            <button class="clear" onclick="clearStack()">Clear</button>
+        </div>
+    </div>
+
+</section>
+
+<!-- STATISTICS AND HISTORY -->
+
+<div style="display:flex;flex-direction:column;gap:20px;">
+
+<section class="panel">
+    <h2>Stack Statistics</h2>
+
+    <div class="stats">
+        <div class="stat">
+            <small>Stack Size</small>
+            <h3 id="size">0</h3>
+        </div>
+
+        <div class="stat">
+            <small>Top Element</small>
+            <h3 id="topValue">-</h3>
+        </div>
+
+        <div class="stat">
+            <small>Push Operations</small>
+            <h3 id="pushCount">0</h3>
+        </div>
+
+        <div class="stat">
+            <small>Pop Operations</small>
+            <h3 id="popCount">0</h3>
+        </div>
+    </div>
+</section>
+
+<section class="panel">
+    <h2>Operation History</h2>
+    <div class="history" id="history">
+        <p style="color:#64748b;font-size:13px;">
+            No operations performed yet.
+        </p>
+    </div>
+</section>
+
+<section class="panel info">
+    <h2>DSA Concepts</h2>
+
+    <p>
+        Stack is a linear data structure that follows
+        <b style="color:#38bdf8;">LIFO</b>
+        (Last In, First Out).
+    </p>
+
+    <div class="complexity">
+        <div>
+            Push
+            <strong>O(1)</strong>
+        </div>
+        <div>
+            Pop
+            <strong>O(1)</strong>
+        </div>
+        <div>
+            Peek
+            <strong>O(1)</strong>
+        </div>
+        <div>
+            Space
+            <strong>O(n)</strong>
+        </div>
+    </div>
+</section>
+
+</div>
+</div>
+</div>
+
+<script>
+
+// STACK IMPLEMENTATION
+
+const MAX_SIZE = 8;
+
+let stack = [];
+let pushCount = 0;
+let popCount = 0;
+
+const stackElement = document.getElementById("stack");
+const statusElement = document.getElementById("status");
+const historyElement = document.getElementById("history");
+
+function updateStatus(message) {
+    statusElement.textContent = message;
+}
+
+function addHistory(action, value) {
+
+    if (historyElement.querySelector("p")) {
+        historyElement.innerHTML = "";
+    }
+
+    const item = document.createElement("div");
+    item.className = "history-item";
+
+    const actionText = document.createElement("span");
+    actionText.textContent = action;
+
+    const valueText = document.createElement("span");
+    valueText.textContent = value;
+
+    item.append(actionText, valueText);
+    historyElement.prepend(item);
+}
+
+function renderStack() {
+
+    stackElement.innerHTML = "";
+
+    document.getElementById("emptyMessage").style.display =
+        stack.length === 0 ? "block" : "none";
+
+    stack.forEach((value, index) => {
+
+        const item = document.createElement("div");
+        item.className = "stack-item";
+
+        if (index === stack.length - 1) {
+            item.classList.add("top");
+
+            const label = document.createElement("span");
+            label.className = "top-label";
+            label.textContent = "TOP";
+            item.appendChild(label);
+        }
+
+        const valueText = document.createElement("span");
+        valueText.textContent = value;
+        item.appendChild(valueText);
+
+        stackElement.appendChild(item);
+    });
+
+    document.getElementById("size").textContent = stack.length;
+
+    document.getElementById("topValue").textContent =
+        stack.length > 0 ? stack[stack.length - 1] : "-";
+
+    document.getElementById("pushCount").textContent = pushCount;
+    document.getElementById("popCount").textContent = popCount;
+
+    document.getElementById("capacityLabel").textContent =
+        stack.length + " / " + MAX_SIZE;
+}
+
+// PUSH OPERATION
+
+function push() {
+
+    const input = document.getElementById("valueInput");
+    const value = input.value.trim();
+
+    if (value === "" || !Number.isSafeInteger(Number(value))) {
+        updateStatus("Please enter a valid integer.");
+        return;
+    }
+
+    if (stack.length === MAX_SIZE) {
+        updateStatus("Stack Overflow! Maximum capacity reached.");
+        addHistory("Overflow", "Failed");
+        return;
+    }
+
+    stack.push(Number(value));
+    pushCount++;
+
+    renderStack();
+
+    updateStatus("Successfully pushed " + value + " onto the stack.");
+
+    addHistory("PUSH", value);
+
+    input.value = "";
+    input.focus();
+}
+
+// POP OPERATION
+
+function pop() {
+
+    if (stack.length === 0) {
+        updateStatus("Stack Underflow! Cannot pop an empty stack.");
+        addHistory("Underflow", "Failed");
+        return;
+    }
+
+    const removed = stack.pop();
+
+    popCount++;
+
+    renderStack();
+
+    updateStatus("Successfully popped " + removed + " from the stack.");
+
+    addHistory("POP", removed);
+}
+
+// PEEK OPERATION
+
+function peek() {
+
+    if (stack.length === 0) {
+        updateStatus("Stack is empty. No top element exists.");
+        return;
+    }
+
+    const value = stack[stack.length - 1];
+
+    updateStatus("Top element is " + value + ". Stack remains unchanged.");
+
+    addHistory("PEEK", value);
+}
+
+// DISPLAY OPERATION
+
+function displayStack() {
+
+    if (stack.length === 0) {
+        updateStatus("Stack is empty.");
+        return;
+    }
+
+    updateStatus("Stack from TOP to BOTTOM: " +
+        [...stack].reverse().join(" → "));
+
+    addHistory("DISPLAY", stack.length + " elements");
+}
+
+// CLEAR OPERATION
+
+function clearStack() {
+
+    stack = [];
+
+    renderStack();
+
+    updateStatus("Stack cleared successfully.");
+
+    addHistory("CLEAR", "All elements removed");
+}
+
+// RANDOM STACK
+
+function randomStack() {
+
+    stack = [];
+
+    const count = Math.floor(Math.random() * MAX_SIZE) + 1;
+
+    for (let i = 0; i < count; i++) {
+        stack.push(Math.floor(Math.random() * 90) + 10);
+    }
+
+    renderStack();
+
+    updateStatus("Random stack generated with " + count + " elements.");
+
+    addHistory("RANDOM", count + " elements");
+}
+
+// INITIAL RENDER
+
+renderStack();
+
+// ENTER KEY SUPPORT
+
+document.getElementById("valueInput").addEventListener("keydown",
+    function(event) {
+        if (event.key === "Enter") {
+            push();
+        }
+    }
+);
+
+</script>
+
+</body>
+</html>
